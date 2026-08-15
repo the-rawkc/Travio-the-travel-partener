@@ -1,0 +1,194 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply antialiased selection:bg-red-500/30 selection:text-red-100 transition-colors duration-200 font-sans;
+    background-color: #fff7f8;
+    color: #111827;
+  }
+}
+
+/* Custom premium scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 241, 242, 0.95);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(244, 63, 94, 0.2) 0%, rgba(220, 38, 38, 0.2) 100%);
+  border-radius: 9999px;
+  border: 2px solid rgba(255, 241, 242, 0.95);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(244, 63, 94, 0.4) 0%, rgba(220, 38, 38, 0.4) 100%);
+}
+
+/* Glassmorphism layouts */
+.glass-effect {
+  backdrop-filter: blur(24px) saturate(200%);
+  background-color: rgba(10, 15, 30, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+/* Premium Card Styles */
+.premium-card-dark {
+  background: linear-gradient(135deg, rgba(10, 15, 30, 0.8) 0%, rgba(17, 24, 39, 0.7) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(24px);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.premium-card-dark:hover {
+  border-color: rgba(99, 102, 241, 0.25);
+  box-shadow: 0 25px 50px -15px rgba(99, 102, 241, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transform: translateY(-3px);
+}
+
+/* Input boxes with glows */
+input,
+textarea,
+select {
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: rgba(244, 63, 94, 0.6) !important;
+  box-shadow: 0 0 0 4px rgba(244, 63, 94, 0.12) !important;
+}
+
+/* Beautiful Text Gradients */
+.text-gradient-red {
+  background: linear-gradient(135deg, #fb7185 0%, #f43f5e 50%, #dc2626 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-sky {
+  background: linear-gradient(135deg, #fda4af 0%, #dc2626 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Background Gradients & Glow rings */
+.bg-mesh-dark {
+  background-color: #100509;
+  background-image:
+    radial-gradient(at 0% 0%, rgba(244, 63, 94, 0.18) 0px, transparent 45%),
+    radial-gradient(at 100% 100%, rgba(239, 68, 68, 0.14) 0px, transparent 40%),
+    radial-gradient(at 50% 0%, rgba(251, 113, 133, 0.08) 0px, transparent 45%);
+}
+
+.bg-mesh-light {
+  background-color: #fff7f8;
+  background-image:
+    radial-gradient(at 0% 0%, rgba(244, 63, 94, 0.06) 0px, transparent 40%),
+    radial-gradient(at 100% 100%, rgba(239, 68, 68, 0.05) 0px, transparent 40%);
+}
+
+/* Premium Gradient Button styles */
+.btn-premium-red {
+  background: linear-gradient(135deg, #f43f5e 0%, #dc2626 100%);
+  box-shadow: 0 4px 15px -3px rgba(244, 63, 94, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-premium-red:hover {
+  background: linear-gradient(135deg, #fb7185 0%, #ef4444 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px -3px rgba(244, 63, 94, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.hero-bridge {
+  background: radial-gradient(circle at top, rgba(99, 102, 241, 0.14), transparent 32%),
+    radial-gradient(circle at top right, rgba(236, 72, 153, 0.12), transparent 26%),
+    radial-gradient(circle at bottom left, rgba(168, 85, 247, 0.08), transparent 22%);
+}
+
+.hero-card-glow {
+  box-shadow: 0 28px 80px -40px rgba(15, 23, 42, 0.75);
+  border-radius: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Mapping non-standard slate overrides for 100% component compatibility */
+@layer utilities {
+  .bg-slate-850 {
+    background-color: rgba(17, 24, 39, 0.6) !important;
+  }
+
+  .bg-slate-955 {
+    background-color: #030712 !important;
+  }
+
+  .bg-slate-150 {
+    background-color: #f1f5f9 !important;
+  }
+
+  .bg-slate-805 {
+    background-color: #0f172a !important;
+  }
+
+  .border-slate-750 {
+    border-color: rgba(255, 255, 255, 0.08) !important;
+  }
+
+  .border-slate-205 {
+    border-color: rgba(255, 255, 255, 0.12) !important;
+  }
+
+  .border-slate-850 {
+    border-color: rgba(255, 255, 255, 0.06) !important;
+  }
+
+  .border-slate-650 {
+    border-color: rgba(255, 255, 255, 0.13) !important;
+  }
+
+  .text-slate-450 {
+    color: #94a3b8 !important;
+  }
+
+  .text-slate-350 {
+    color: #cbd5e1 !important;
+  }
+
+  .text-slate-250 {
+    color: #e2e8f0 !important;
+  }
+
+  .text-slate-550 {
+    color: #64748b !important;
+  }
+
+  .text-slate-405 {
+    color: #94a3b8 !important;
+  }
+}
