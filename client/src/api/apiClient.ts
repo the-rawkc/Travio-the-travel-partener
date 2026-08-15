@@ -1,6 +1,12 @@
 import { useAuthStore } from '../store/useAuthStore';
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api/v1';
+let base = import.meta.env.VITE_API_URL || 'http://localhost:5000/api/v1';
+// If client URL does not end with '/api/v1', append it automatically
+if (base && !base.includes('/api/v1')) {
+    base = base.endsWith('/') ? `${base}api/v1` : `${base}/api/v1`;
+}
+
+const API_BASE_URL = base;
 
 export class ApiError extends Error {
     public statusCode: number;
@@ -15,7 +21,9 @@ export class ApiError extends Error {
 }
 
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
-    const url = `${API_BASE_URL}${path}`;
+    // Strip trailing slash from API_BASE_URL to avoid double-slashes with path
+    const cleanBase = API_BASE_URL.replace(/\/$/, '');
+    const url = `${cleanBase}${path}`;
     const headers = new Headers(options.headers || {});
 
     // Automatically append content-type headers unless it is form data
