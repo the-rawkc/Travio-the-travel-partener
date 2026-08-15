@@ -77,7 +77,11 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 
-// Health Check API
+// Health Check & Root APIs
+app.get('/', (req: Request, res: Response) => {
+    res.status(200).json({ status: 'ok', message: 'Welcome to Travio Backend API. Server is running!' });
+});
+
 app.get('/api/v1/health', (req: Request, res: Response) => {
     res.status(200).json({ status: 'ok', message: 'Travio server is healthy' });
 });
